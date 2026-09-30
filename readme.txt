@@ -1,10 +1,10 @@
-=== Arthaleads ===
+=== Arthaleads CRM: Contact Form Lead Capture ===
 Contributors: arthaleads
 Tags: crm, lead capture, contact form, leads, real estate
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,10 +97,13 @@ The plugin automatically ignores duplicate submissions from the same phone numbe
 
 == Screenshots ==
 
-1. The plugin settings page — paste your token and save.
-2. Lead captured in Arthaleads CRM with source, phone, and timestamp.
+1. The settings page: paste your token, choose which form plugins to capture leads from, and send a test lead to check the connection.
 
 == Changelog ==
+
+= 1.0.9 =
+* Clearer plugin title, a real screenshot of the settings page, and a sharper admin menu icon that follows the WordPress colour scheme.
+* Added a one-time, dismissible request for a WordPress.org review. It only appears to administrators after the plugin has forwarded several leads and been installed for a week, and never again once dismissed. Also added a "Rate this plugin" link on the Plugins screen.
 
 = 1.0.8 =
 * Plugin author details now credit Vistrow Technologies, the developer of Arthaleads.

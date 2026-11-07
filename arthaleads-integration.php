@@ -3,7 +3,7 @@
  * Plugin Name:       Arthaleads CRM: Contact Form Lead Capture
  * Plugin URI:        https://www.arthaleads.com/wordpress-plugin
  * Description:       Send WordPress form leads directly into Arthaleads CRM — zero code, one token. Supports Contact Form 7, WPForms, Elementor Pro Forms, Gravity Forms, Ninja Forms, Forminator, Fluent Forms, and MetForm.
- * Version:           1.0.9
+ * Version:           1.0.10
  * Author:            Vistrow Technologies
  * Author URI:        https://www.vistrow.com/
  * License:           GPL-2.0+
@@ -16,7 +16,7 @@
 
 if ( ! defined( 'WPINC' ) ) die;
 
-define( 'ARTHALEADS_VERSION',   '1.0.9' );
+define( 'ARTHALEADS_VERSION',   '1.0.10' );
 define( 'ARTHALEADS_PLUGIN_ID', 'arthaleads-integration' );
 define( 'ARTHALEADS_PLUGIN_FILE', __FILE__ );
 

@@ -4,7 +4,7 @@ Tags: crm, lead capture, contact form, leads, real estate
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,7 @@ Arthaleads is a product of [Vistrow Technologies](https://www.vistrow.com/), who
 * Ninja Forms
 * Forminator
 * Fluent Forms
+* MetForm
 
 = How It Works =
 
@@ -100,6 +101,10 @@ The plugin automatically ignores duplicate submissions from the same phone numbe
 1. The settings page: paste your token, choose which form plugins to capture leads from, and send a test lead to check the connection.
 
 == Changelog ==
+
+= 1.0.10 =
+* Fixed MetForm forms sometimes sending one submission twice.
+* Forms without a phone number are now also protected from being sent twice (matched by email).
 
 = 1.0.9 =
 * Clearer plugin title, a real screenshot of the settings page, and a sharper admin menu icon that follows the WordPress colour scheme.

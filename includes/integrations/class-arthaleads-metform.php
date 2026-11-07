@@ -3,6 +3,13 @@ if ( ! defined( 'WPINC' ) ) die;
 
 class Arthaleads_Metform {
 
+    // One key per submission: the form plus what the visitor typed. Newer
+    // MetForm fires both hooks below for one submission; the old keys ended in
+    // microtime(), so every call looked new and one form was sent twice.
+    private function submission_key( $form_id, $form_data ) {
+        return 'sub_' . md5( (string) $form_id . '|' . wp_json_encode( $form_data ) );
+    }
+
     private function dedup( $key ) {
         $k = 'arthaleads_mf_' . md5( $key );
         if ( get_transient( $k ) ) return false;
@@ -13,7 +20,7 @@ class Arthaleads_Metform {
     // Hook 1: metform/after_store_form_data (4 args — older MetForm)
     public function handle( $form_id, $form_data, $form_settings, $attributes ) {
         if ( ! is_array( $form_data ) || empty( $form_data ) ) return;
-        if ( ! $this->dedup( 'h1_' . $form_id . '_' . microtime( true ) ) ) return;
+        if ( ! $this->dedup( $this->submission_key( $form_id, $form_data ) ) ) return;
         $form_name = $form_id ? get_the_title( (int) $form_id ) : '';
         $this->process( $form_data, $form_name );
     }
@@ -22,7 +29,7 @@ class Arthaleads_Metform {
     public function handle_after_response( $form_id, $form_data ) {
         $data = is_array( $form_data ) ? $form_data : [];
         if ( empty( $data ) ) return;
-        if ( ! $this->dedup( 'h2_' . $form_id . '_' . microtime( true ) ) ) return;
+        if ( ! $this->dedup( $this->submission_key( $form_id, $data ) ) ) return;
         $form_name = $form_id ? get_the_title( (int) $form_id ) : '';
         $this->process( $data, $form_name );
     }

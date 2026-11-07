@@ -20,11 +20,14 @@ class Arthaleads_API {
         $token = Arthaleads_Options::get( 'arthaleads_token' );
         if ( empty( $token ) ) return;
 
-        // Deduplication: if the same phone was submitted in the last 60 seconds,
-        // a second form hook fired for the same submission — skip silently.
+        // Deduplication: if the same phone (or, without one, the same email) was
+        // submitted in the last 60 seconds, a second form hook fired for the
+        // same submission, so skip silently.
         $phone = isset( $data['phone'] ) ? sanitize_text_field( $data['phone'] ) : '';
-        if ( $phone ) {
-            $dedup_key = 'arthaleads_dd_' . md5( $phone . $token );
+        $email = isset( $data['email'] ) ? strtolower( sanitize_email( $data['email'] ) ) : '';
+        $who   = $phone ? $phone : $email;
+        if ( $who ) {
+            $dedup_key = 'arthaleads_dd_' . md5( $who . $token );
             if ( get_transient( $dedup_key ) ) return;
             set_transient( $dedup_key, 1, 60 );
         }

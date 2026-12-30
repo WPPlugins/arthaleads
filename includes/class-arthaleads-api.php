@@ -42,7 +42,7 @@ class Arthaleads_API {
             $page_url = get_site_url();
         }
 
-        $payload = wp_json_encode( array_merge( [
+        $payload = array_merge( [
             'token'       => $token,
             'source_name' => Arthaleads_Options::get( 'site_name' ) ?: get_bloginfo( 'name' ),
             'form_plugin' => $this->integration_key,
@@ -51,15 +51,9 @@ class Arthaleads_API {
             // Honeypot — always empty from this plugin. Merged last so it
             // can't be accidentally overridden by a same-named form field.
             'website_url' => '',
-        ] ) );
-
-        wp_remote_post( Arthaleads_Constants::API_WEBHOOK_URL, [
-            'method'   => 'POST',
-            'headers'  => [ 'Content-Type' => 'application/json' ],
-            'body'     => $payload,
-            'timeout'  => 10,
-            'blocking' => false,
         ] );
+
+        Arthaleads_Queue::add( $payload );
 
         Arthaleads_Review_Notice::record_lead();
     }

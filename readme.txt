@@ -4,7 +4,7 @@ Tags: crm, lead capture, contact form, leads, real estate
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,7 +82,7 @@ Yes. Any form submission from any supported plugin on your site will be sent to 
 
 = What data is sent to Arthaleads? =
 
-The plugin sends: name, phone, email, message, any other question the form asks (e.g. budget, configuration, purpose, timeline) labeled with its question text, the page URL where the form was submitted, and the form plugin name. No other data is transmitted.
+The plugin sends: name, phone, email, message, any other question the form asks (e.g. budget, configuration, purpose, timeline) labeled with its question text, the page URL where the form was submitted, the form plugin name, the time it was submitted and a random submission number. No other data is transmitted.
 
 = Is my data secure? =
 
@@ -91,6 +91,10 @@ All data is sent over HTTPS to the Arthaleads API. Your token is stored in WordP
 = What if a form is submitted twice in quick succession? =
 
 The plugin automatically ignores duplicate submissions from the same phone number within 60 seconds to prevent double entries in your CRM.
+
+= What if the CRM cannot be reached when someone submits a form? =
+
+The enquiry is kept in your own WordPress database and sent again for about 3 days, then removed. It is also removed as soon as the CRM has it, and when you delete the plugin. Sending again uses WordPress's own scheduler (WP-Cron).
 
 = Where is the plugin settings page? =
 
@@ -101,6 +105,9 @@ The plugin automatically ignores duplicate submissions from the same phone numbe
 1. The settings page: paste your token, choose which form plugins to capture leads from, and send a test lead to check the connection.
 
 == Changelog ==
+
+= 1.0.11 =
+* An enquiry is no longer lost when the CRM cannot be reached: it is kept on your site and sent again for about 3 days, without making a second lead.
 
 = 1.0.10 =
 * Fixed MetForm forms sometimes sending one submission twice.

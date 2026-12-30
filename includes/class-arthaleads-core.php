@@ -7,6 +7,7 @@ class Arthaleads_Core {
     public function __construct() {
         $this->loader = new Arthaleads_Loader();
         $this->load_integrations();
+        $this->define_queue_hooks();
         $this->define_admin_hooks();
     }
 
@@ -42,6 +43,11 @@ class Arthaleads_Core {
         $this->loader->add_action( 'metform/process/after_response',      $metform,    'handle_after_response', 10, 2 );
         $this->loader->add_action( 'save_post_metform-entry',             $metform,    'handle_post_save',      20, 3 );
         $this->loader->add_action( 'wp_insert_post',                      $metform,    'handle_post_save',      20, 3 );
+    }
+
+    private function define_queue_hooks() {
+        $this->loader->add_action( Arthaleads_Queue::HOOK, 'Arthaleads_Queue', 'run' );
+        $this->loader->add_action( 'admin_init',           'Arthaleads_Queue', 'ensure' );
     }
 
     private function define_admin_hooks() {
